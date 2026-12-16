@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 382" width="984" height="382" role="img" aria-label="certified-maths stands between the sources that propose answers and the systems that act on them">
+<title>certified-maths stands between the sources that propose answers and the systems that act on them</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker></defs>
+<rect x="0.5" y="0.5" width="983" height="381" rx="10" fill="#ffffff" stroke="#d5dce4"/>
+<text x="490" y="30" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1c2430" text-anchor="middle">One check between the sources of answers and the systems that act on them</text>
+<rect x="20" y="66" width="270" height="54" rx="8" fill="#f3f6f9" stroke="#9aa7b5" stroke-width="1.2"/>
+<text x="155" y="89" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f5f8b" text-anchor="middle">The library&#x27;s own solvers</text>
+<text x="155" y="107" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1c2430" text-anchor="middle">exact, or HiGHS rebuilt in fractions</text>
+<line x1="292" y1="93" x2="367" y2="206" stroke="#5b6675" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="142" width="270" height="54" rx="8" fill="#f3f6f9" stroke="#9aa7b5" stroke-width="1.2"/>
+<text x="155" y="165" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f5f8b" text-anchor="middle">An outside solver</text>
+<text x="155" y="183" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1c2430" text-anchor="middle">fast, new or closed</text>
+<line x1="292" y1="169" x2="367" y2="206" stroke="#5b6675" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="218" width="270" height="54" rx="8" fill="#f3f6f9" stroke="#9aa7b5" stroke-width="1.2"/>
+<text x="155" y="241" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f5f8b" text-anchor="middle">A language model</text>
+<text x="155" y="259" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1c2430" text-anchor="middle">proposes amounts and their figures</text>
+<line x1="292" y1="245" x2="367" y2="206" stroke="#5b6675" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="294" width="270" height="54" rx="8" fill="#f3f6f9" stroke="#9aa7b5" stroke-width="1.2"/>
+<text x="155" y="317" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f5f8b" text-anchor="middle">A planner</text>
+<text x="155" y="335" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1c2430" text-anchor="middle">a route, a rota or an allocation</text>
+<line x1="292" y1="321" x2="367" y2="206" stroke="#5b6675" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="370" y="96" width="230" height="220" rx="8" fill="#fff6df" stroke="#d9b64a" stroke-width="1.2"/>
+<text x="485" y="126" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1f5f8b" text-anchor="middle">certified-maths</text>
+<text x="485" y="160" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1c2430" text-anchor="middle">checks the evidence</text>
+<text x="485" y="188" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1c2430" text-anchor="middle">keeps &quot;not known&quot; apart</text>
+<text x="485" y="216" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1c2430" text-anchor="middle">gives the reason in words</text>
+<text x="485" y="244" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1c2430" text-anchor="middle">carries the units</text>
+<text x="485" y="272" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1c2430" text-anchor="middle">writes the record</text>
+<rect x="690" y="54" width="274" height="50" rx="8" fill="#f3f6f9" stroke="#9aa7b5" stroke-width="1.2"/>
+<text x="827" y="75" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f5f8b" text-anchor="middle">Rules with limits</text>
+<text x="827" y="93" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1c2430" text-anchor="middle">decided, or held with the reason</text>
+<line x1="602" y1="206" x2="687" y2="79" stroke="#5b6675" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="690" y="116" width="274" height="50" rx="8" fill="#f3f6f9" stroke="#9aa7b5" stroke-width="1.2"/>
+<text x="827" y="137" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f5f8b" text-anchor="middle">Agents</text>
+<text x="827" y="155" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1c2430" text-anchor="middle">use only the amounts that pass</text>
+<line x1="602" y1="206" x2="687" y2="141" stroke="#5b6675" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="690" y="178" width="274" height="50" rx="8" fill="#f3f6f9" stroke="#9aa7b5" stroke-width="1.2"/>
+<text x="827" y="199" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f5f8b" text-anchor="middle">Safety margins</text>
+<text x="827" y="217" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1c2430" text-anchor="middle">established over a whole range</text>
+<line x1="602" y1="206" x2="687" y2="203" stroke="#5b6675" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="690" y="240" width="274" height="50" rx="8" fill="#f3f6f9" stroke="#9aa7b5" stroke-width="1.2"/>
+<text x="827" y="261" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f5f8b" text-anchor="middle">Planners</text>
+<text x="827" y="279" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1c2430" text-anchor="middle">learn which rules conflict</text>
+<line x1="602" y1="206" x2="687" y2="265" stroke="#5b6675" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="690" y="302" width="274" height="50" rx="8" fill="#f3f6f9" stroke="#9aa7b5" stroke-width="1.2"/>
+<text x="827" y="323" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f5f8b" text-anchor="middle">Auditors</text>
+<text x="827" y="341" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1c2430" text-anchor="middle">make the checks again from the record</text>
+<line x1="602" y1="206" x2="687" y2="327" stroke="#5b6675" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="485" y="344" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5b6675" text-anchor="middle">A source can be changed without a change to the check.</text>
+</svg>

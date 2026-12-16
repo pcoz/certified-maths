@@ -1,0 +1,17 @@
+{
+ "files": {
+  "certified_maths/__init__.py": "ef96d8ae7b55ad6cfa09876447900fc48d0627748eb18383c26c1c789c551640",
+  "certified_maths/api.py": "75e2a040e58fe16f25962a13b1bcd5658372b107943e8dc450c72cbe48cefc1b",
+  "certified_maths/certify.py": "04275fdd4fddfb397e7d3017914e56eff23f2b949f4a934703954b06ad5abe09",
+  "certified_maths/exact_linear.py": "0ffb077f94450ba6a3ad4b296e7a05620fa6660f8d126497934003425a43e760",
+  "certified_maths/linear.py": "74e4d5d77fcdc742212a954aefdd39c2e8c747de1cd0508e9323e6cbbc662612",
+  "certified_maths/servant_boxes.py": "7397aa731ba005bdc1d4f4d389fa8e76472f3e48212826e007fe2ba506bfaa49",
+  "certified_maths/servant_highs.py": "9701f09f9bf5dd82fbea0002d002bad021d3d63ff73d70bb1dd9699d682ad793",
+  "certified_maths/servant_lp.py": "979ce74abd61fa5128b9c14b42e2d5b6df55bbb5c6a81e3b257ad688034eb939",
+  "certified_maths/servant_numerics.py": "3a582fae1baa01f55553f7bf0101a21e81709fd53607706679f307e81aefdbf1",
+  "certified_maths/servant_rational.py": "094ab5e0bed87c7abcd78cb885720953ee2df7d8ac51593e3031d17fb2ddb72b",
+  "certified_maths/servants.py": "72d34e8bdbab6040cf59228822938d11ab48b14f0d3ac37107240a8ad4e7312f",
+  "certified_maths/text.py": "c387b1151eace3cae2d4bb9a52d8f9098bf8b7a066dcc3a016027b8a79d87bbe"
+ },
+ "release": "certified-maths-2.0"
+}

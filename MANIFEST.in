@@ -1,0 +1,10 @@
+include LICENSE README.md CHANGELOG.md pyproject.toml
+graft holeform
+graft releases
+graft tests
+graft examples
+graft tools
+graft docs
+graft ebook
+global-exclude *.pyc
+prune **/__pycache__

@@ -1,0 +1,58 @@
+# Copyright (c) 2026 Edward Chalk <edward.chalk@sapientronic.ai>. MIT licence; see LICENSE.
+#
+# The package for the Python Package Index. It carries certified_maths/ exactly as the release manifest names it, file
+# for file, and the release manifests themselves as the package certified_maths_releases, so that a user of the
+# installed package can check every file against a pinned release as a user of the repository does. Nothing under
+# certified_maths/ is changed by packaging. Building: python -m build. Checking a build:
+# python tools/check_package.py dist/*
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certified-maths"
+version = "2.0"
+description = "Exact arithmetic, comparisons, linear optimisation and worst cases, each answer checked by a small trusted core before it is returned."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Edward Chalk", email = "edward.chalk@sapientronic.ai" }]
+dependencies = []
+keywords = ["exact arithmetic", "verification", "linear programming", "units", "interval arithmetic", "certificates"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.optional-dependencies]
+highs = ["highspy>=1.7"]
+test = ["pytest>=8", "mpmath>=1.3"]
+
+[project.urls]
+Homepage = "https://github.com/pcoz/certified-maths"
+Repository = "https://github.com/pcoz/certified-maths"
+Issues = "https://github.com/pcoz/certified-maths/issues"
+
+[tool.setuptools]
+packages = ["certified_maths", "certified_maths_releases"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+certified_maths = "certified_maths"
+certified_maths_releases = "releases"
+
+[tool.setuptools.package-data]
+certified_maths_releases = ["*.json"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["*.pyc", "__pycache__/*", "**/__pycache__/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

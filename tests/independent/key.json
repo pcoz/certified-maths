@@ -1,0 +1,3560 @@
+{
+ "seed": 20261105,
+ "generator": "generate.py with reference.py, random.Random(20261105)",
+ "scales": {
+  "m": "0.1 m",
+  "Wh": "0.001 Wh",
+  "m/s": "0.01 m/s",
+  "W": "0.1 W",
+  "c (Wh/m)": "0.0001 Wh/m",
+  "b (W s^3/m^3)": "0.0001 W s^3/m^3",
+  "r": "as written"
+ },
+ "rational_format": "n/d in lowest terms, the denominator written even when it is 1",
+ "general_arguments": {
+  "constant": "For the constant-power form each leg's energy P d_i / (3600 (va + w_i)) + c max(dh_i, 0) has derivative -P d_i / (3600 (va + w_i)^2) in w_i, which is negative on the whole box [-W, W] because W < va keeps the ground speed positive and d_i > 0; the mission energy is a sum of terms each decreasing in its own wind, so it is greatest, and the margin least, at the full headwind w_i = -W on every leg. A leg of zero length has derivative zero: its energy is the climb cost alone at every wind, so the least margin is still attained at w_i = -W (and at every other w_i), and the worst wind on that leg is not unique.",
+  "cubic": "For the cubic form P(v) = a + b v^3 the leg's energy is (d_i/3600) g(v) + c max(dh_i, 0) with g(v) = a/v + b v^2 and v = va + w_i in [va - W, va + W] (positive since W < va). g is not monotone (its minimum is at v^3 = a/(2b)) but g''(v) = 2a/v^3 + 2b > 0 for v > 0, so g is convex on the interval and its maximum over the interval is at one of the two ends; the key evaluates g(va - W) and g(va + W) exactly as rationals and takes the larger, which fixes the worst wind as -W (low end, headwind) or +W (high end, tailwind) for every leg of the instance alike, since d_i only scales g. The least margin is E0 - sum_i (d_i/3600) g(v_worst) - sum_i c max(dh_i, 0) with d_i = sqrt(dx_i^2 + dy_i^2) taken at 60 decimal digits."
+ },
+ "reading_of_the_declaration": [
+  "ground speed on leg i is va + w_i, w_i in [-W, W], per-leg winds independent (the box)",
+  "constant form leg energy = P d_i / (3600 (va + w_i)) + c max(dh_i, 0) Wh",
+  "cubic form leg energy = (d_i/3600) (a/v + b v^2) + c max(dh_i, 0) Wh, v = va + w_i, d_i from the waypoints",
+  "margin = E0 - mission energy; the reserve holds iff the least margin over the box >= r E0",
+  "wind limit: W < va strictly; W = va breaks it (division by zero at the full headwind)",
+  "cliff band: altitude after leg i = h0 + dh_1 + ... + dh_i must be >= floor f_i; instances without h0 have no cliff law",
+  "a plan is lawful iff all three laws hold; clauses are reported in the order wind-limit, cliff, reserve"
+ ],
+ "counts": {
+  "constant_meets": 11,
+  "constant_fails": 10,
+  "constant_near_reserve_within_5Wh": 9,
+  "cubic_meets": 10,
+  "cubic_fails": 10,
+  "cubic_vstar_inside": 10,
+  "cubic_low_end_wins": 13,
+  "cubic_high_end_wins": 7,
+  "plans_total": 123,
+  "plans_lawful": 41,
+  "plans_reserve": 41,
+  "plans_cliff": 19,
+  "plans_wind_limit": 22,
+  "plans_claimed_margin_right": 69,
+  "converse_witness": 20,
+  "converse_none": 21
+ },
+ "least_margin_constant": {
+  "C01": {
+   "least_margin": "12278179/723750",
+   "worst_wind": [
+    "-557/100",
+    "-557/100",
+    "-557/100",
+    "-557/100",
+    "-557/100",
+    "-557/100"
+   ],
+   "reserve_required": "119009/5000",
+   "meets_reserve": false,
+   "shortfall": "3958699/579000",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 1737/100 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -557/100 on all 6 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C02": {
+   "least_margin": "448567861/12150000",
+   "worst_wind": [
+    "-389/50",
+    "-389/50",
+    "-389/50",
+    "-389/50",
+    "-389/50",
+    "-389/50",
+    "-389/50"
+   ],
+   "reserve_required": "140551/5000",
+   "meets_reserve": true,
+   "shortfall": "0/1",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 189/20 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -389/50 on all 7 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C03": {
+   "least_margin": "828582337/3587500",
+   "worst_wind": [
+    "-889/100",
+    "-889/100",
+    "-889/100",
+    "-889/100",
+    "-889/100",
+    "-889/100",
+    "-889/100",
+    "-889/100"
+   ],
+   "reserve_required": "132729/1250",
+   "meets_reserve": true,
+   "shortfall": "0/1",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 287/50 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -889/100 on all 8 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C04": {
+   "least_margin": "558312/59375",
+   "worst_wind": [
+    "-683/100",
+    "-683/100",
+    "-683/100",
+    "-683/100"
+   ],
+   "reserve_required": "24423/2500",
+   "meets_reserve": false,
+   "shortfall": "86937/237500",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 589/50 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -683/100 on all 4 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C05": {
+   "least_margin": "103470559/3112500",
+   "worst_wind": [
+    "-419/50",
+    "-419/50",
+    "-419/50",
+    "-419/50",
+    "-419/50",
+    "-419/50",
+    "-419/50",
+    "-419/50"
+   ],
+   "reserve_required": "199459/4000",
+   "meets_reserve": false,
+   "shortfall": "413867803/24900000",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 83/10 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -419/50 on all 8 legs.",
+   "needs_care": "Leg(s) [6] have d_i = 0: derivative identically 0, energy = climb cost only; the least margin is unchanged but the worst wind on those legs is any value in [-W, W], so a checker must not require w_i = -W there.",
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C06": {
+   "least_margin": "11038723/182400",
+   "worst_wind": [
+    "-361/100",
+    "-361/100",
+    "-361/100",
+    "-361/100"
+   ],
+   "reserve_required": "121363/4000",
+   "meets_reserve": true,
+   "shortfall": "0/1",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 76/5 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -361/100 on all 4 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C07": {
+   "least_margin": "42535039/678000",
+   "worst_wind": [
+    "-937/100",
+    "-937/100",
+    "-937/100",
+    "-937/100",
+    "-937/100",
+    "-937/100"
+   ],
+   "reserve_required": "303849/5000",
+   "meets_reserve": true,
+   "shortfall": "0/1",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 113/25 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -937/100 on all 6 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C08": {
+   "least_margin": "9221650049/265650000",
+   "worst_wind": [
+    "-473/100",
+    "-473/100",
+    "-473/100",
+    "-473/100",
+    "-473/100",
+    "-473/100",
+    "-473/100",
+    "-473/100"
+   ],
+   "reserve_required": "111597/2500",
+   "meets_reserve": false,
+   "shortfall": "2636647171/265650000",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 1771/100 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -473/100 on all 8 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C09": {
+   "least_margin": "583050971/43818750",
+   "worst_wind": [
+    "-839/100",
+    "-839/100",
+    "-839/100",
+    "-839/100",
+    "-839/100",
+    "-839/100",
+    "-839/100"
+   ],
+   "reserve_required": "16187/1000",
+   "meets_reserve": false,
+   "shortfall": "504972541/175275000",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 779/50 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -839/100 on all 7 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C10": {
+   "least_margin": "452024999/89700000",
+   "worst_wind": [
+    "-357/100",
+    "-357/100",
+    "-357/100",
+    "-357/100"
+   ],
+   "reserve_required": "15133/5000",
+   "meets_reserve": true,
+   "shortfall": "0/1",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 299/25 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -357/100 on all 4 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C11": {
+   "least_margin": "71720573/684375",
+   "worst_wind": [
+    "-663/100",
+    "-663/100",
+    "-663/100",
+    "-663/100",
+    "-663/100",
+    "-663/100",
+    "-663/100",
+    "-663/100"
+   ],
+   "reserve_required": "11749/250",
+   "meets_reserve": true,
+   "shortfall": "0/1",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 292/25 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -663/100 on all 8 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C12": {
+   "least_margin": "33225293/495000",
+   "worst_wind": [
+    "-563/100",
+    "-563/100",
+    "-563/100",
+    "-563/100",
+    "-563/100",
+    "-563/100",
+    "-563/100",
+    "-563/100"
+   ],
+   "reserve_required": "16507/250",
+   "meets_reserve": true,
+   "shortfall": "0/1",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 33/4 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -563/100 on all 8 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C13": {
+   "least_margin": "299014403/13160000",
+   "worst_wind": [
+    "-86/25",
+    "-86/25",
+    "-86/25",
+    "-86/25",
+    "-86/25",
+    "-86/25"
+   ],
+   "reserve_required": "43643/2000",
+   "meets_reserve": true,
+   "shortfall": "0/1",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 329/25 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -86/25 on all 6 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C14": {
+   "least_margin": "606662179/84150000",
+   "worst_wind": [
+    "-451/100",
+    "-451/100",
+    "-451/100",
+    "-451/100",
+    "-451/100",
+    "-451/100"
+   ],
+   "reserve_required": "15131/800",
+   "meets_reserve": false,
+   "shortfall": "1969859767/168300000",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 1683/100 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -451/100 on all 6 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C15": {
+   "least_margin": "6604282/253125",
+   "worst_wind": [
+    "-939/100",
+    "-939/100",
+    "-939/100",
+    "-939/100",
+    "-939/100",
+    "-939/100",
+    "-939/100"
+   ],
+   "reserve_required": "10149/250",
+   "meets_reserve": false,
+   "shortfall": "7343161/506250",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 189/25 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -939/100 on all 7 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C16": {
+   "least_margin": "4172479/558000",
+   "worst_wind": [
+    "-13/4",
+    "-13/4",
+    "-13/4",
+    "-13/4"
+   ],
+   "reserve_required": "20331/2000",
+   "meets_reserve": false,
+   "shortfall": "149987/55800",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 217/20 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -13/4 on all 4 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C17": {
+   "least_margin": "109434943/1183000",
+   "worst_wind": [
+    "-787/100",
+    "-787/100",
+    "-787/100",
+    "-787/100",
+    "-787/100",
+    "-787/100"
+   ],
+   "reserve_required": "59703/1000",
+   "meets_reserve": true,
+   "shortfall": "0/1",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 1183/100 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -787/100 on all 6 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C18": {
+   "least_margin": "53085391/1825000",
+   "worst_wind": [
+    "-341/100",
+    "-341/100",
+    "-341/100",
+    "-341/100",
+    "-341/100",
+    "-341/100"
+   ],
+   "reserve_required": "78157/2500",
+   "meets_reserve": false,
+   "shortfall": "3969219/1825000",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 219/25 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -341/100 on all 6 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C19": {
+   "least_margin": "5590023/165250",
+   "worst_wind": [
+    "-263/50",
+    "-263/50",
+    "-263/50",
+    "-263/50",
+    "-263/50",
+    "-263/50"
+   ],
+   "reserve_required": "78559/5000",
+   "meets_reserve": true,
+   "shortfall": "0/1",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 661/50 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -263/50 on all 6 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C20": {
+   "least_margin": "1059278791/57996000",
+   "worst_wind": [
+    "-289/50",
+    "-289/50",
+    "-289/50",
+    "-289/50",
+    "-289/50",
+    "-289/50",
+    "-289/50"
+   ],
+   "reserve_required": "10263/500",
+   "meets_reserve": false,
+   "shortfall": "26229421/11599200",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 1611/100 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -289/50 on all 7 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  },
+  "C21": {
+   "least_margin": "1013372799/56900000",
+   "worst_wind": [
+    "-341/50",
+    "-341/50",
+    "-341/50",
+    "-341/50"
+   ],
+   "reserve_required": "44541/5000",
+   "meets_reserve": true,
+   "shortfall": "0/1",
+   "argument": "Every leg has d_i >= 0 and the ground speed va + w_i >= va - W = 1707/100 > 0 on the box, so each leg's derivative -P d_i/(3600 (va + w_i)^2) is <= 0, strictly < 0 where d_i > 0; the margin is least at w_i = -W = -341/50 on all 4 legs.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [P d_i / (3600 (va - W)) + c max(dh_i, 0)], exact Fractions",
+    "worst_wind": "w_i = -W on every leg, by the derivative's sign",
+    "reserve_required": "r * E0, exact",
+    "meets_reserve": "least_margin >= r E0, exact comparison",
+    "shortfall": "max(0, r E0 - least_margin), exact"
+   }
+  }
+ },
+ "least_margin_cubic": {
+  "Q01": {
+   "least_margin": "27.359162549752398703415840463215587629156163975762",
+   "least_margin_error_bound_Wh": "8.0743e-51",
+   "worst_wind": [
+    "-109/25",
+    "-109/25",
+    "-109/25",
+    "-109/25",
+    "-109/25",
+    "-109/25"
+   ],
+   "which_end": "low (headwind)",
+   "vstar_in_interval": false,
+   "g_low_end": "75832360117/3556250000",
+   "g_high_end": "693067813/50250000",
+   "reserve_required": "80743/5000",
+   "meets_reserve": true,
+   "shortfall": "0",
+   "argument": "g(v) = a/v + b v^2 is convex on [569/50, 201/10] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 75832360117/3556250000, g(high) = 693067813/50250000, and the low (headwind) end wins; v*^3 = a/(2b) = 293750/13 is outside the interval's cube [184220009/125000, 8120601/1000] so g is monotone on it and the end it names is the one the comparison confirms. The same end is worst on all 6 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q02": {
+   "least_margin": "7.3030255565495807623464680186391590180075213652561",
+   "least_margin_error_bound_Wh": "1.155e-50",
+   "worst_wind": [
+    "-249/25",
+    "-249/25",
+    "-249/25",
+    "-249/25",
+    "-249/25"
+   ],
+   "which_end": "low (headwind)",
+   "vstar_in_interval": true,
+   "g_low_end": "283023314837/3450000000",
+   "g_high_end": "909875709341/36650000000",
+   "reserve_required": "231/10",
+   "meets_reserve": false,
+   "shortfall": "15.79697444345041923765353198",
+   "argument": "g(v) = a/v + b v^2 is convex on [207/100, 2199/100] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 283023314837/3450000000, g(high) = 909875709341/36650000000, and the low (headwind) end wins; v*^3 = a/(2b) = 141250/59 is inside the interval's cube [8869743/1000000, 10633486599/1000000] so g is not monotone on it and the end-point comparison is what decides. The same end is worst on all 5 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q03": {
+   "least_margin": "13.338583952768916349028875464437752128343582868958",
+   "least_margin_error_bound_Wh": "3.351e-51",
+   "worst_wind": [
+    "-359/50",
+    "-359/50",
+    "-359/50",
+    "-359/50"
+   ],
+   "which_end": "low (headwind)",
+   "vstar_in_interval": false,
+   "g_low_end": "17971779/944000",
+   "g_high_end": "302267584031/29110000000",
+   "reserve_required": "3351/500",
+   "meets_reserve": true,
+   "shortfall": "0",
+   "argument": "g(v) = a/v + b v^2 is convex on [59/4, 2911/100] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 17971779/944000, g(high) = 302267584031/29110000000, and the low (headwind) end wins; v*^3 = a/(2b) = 138800/1 is outside the interval's cube [205379/64, 24667584031/1000000] so g is monotone on it and the end it names is the one the comparison confirms. The same end is worst on all 4 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q04": {
+   "least_margin": "4.9488765937765886886644878208288997313476395255443",
+   "least_margin_error_bound_Wh": "2.7898e-51",
+   "worst_wind": [
+    "-897/100",
+    "-897/100",
+    "-897/100",
+    "-897/100"
+   ],
+   "which_end": "low (headwind)",
+   "vstar_in_interval": true,
+   "g_low_end": "744714373/50312500",
+   "g_high_end": "9350008421/963125000",
+   "reserve_required": "13949/2500",
+   "meets_reserve": false,
+   "shortfall": "0.6307234062234113113355121792",
+   "argument": "g(v) = a/v + b v^2 is convex on [322/25, 1541/50] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 744714373/50312500, g(high) = 9350008421/963125000, and the low (headwind) end wins; v*^3 = a/(2b) = 45525/2 is inside the interval's cube [33386248/15625, 3659383421/125000] so g is not monotone on it and the end-point comparison is what decides. The same end is worst on all 4 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q05": {
+   "least_margin": "1.5619967583958581384367081762338198663378624127745",
+   "least_margin_error_bound_Wh": "2.2052e-51",
+   "worst_wind": [
+    "-237/25",
+    "-237/25",
+    "-237/25"
+   ],
+   "which_end": "low (headwind)",
+   "vstar_in_interval": true,
+   "g_low_end": "1968626763/85600000",
+   "g_high_end": "75348344421/4420000000",
+   "reserve_required": "5513/1250",
+   "meets_reserve": false,
+   "shortfall": "2.848403241604141861563291824",
+   "argument": "g(v) = a/v + b v^2 is convex on [107/20, 2431/100] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 1968626763/85600000, g(high) = 75348344421/4420000000, and the low (headwind) end wins; v*^3 = a/(2b) = 119900/41 is inside the interval's cube [1225043/8000, 14366628991/1000000] so g is not monotone on it and the end-point comparison is what decides. The same end is worst on all 3 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q06": {
+   "least_margin": "10.655253985984191039554925286601037499088010488464",
+   "least_margin_error_bound_Wh": "3.2235e-51",
+   "worst_wind": [
+    "-33/5",
+    "-33/5",
+    "-33/5",
+    "-33/5",
+    "-33/5",
+    "-33/5"
+   ],
+   "which_end": "low (headwind)",
+   "vstar_in_interval": true,
+   "g_low_end": "43523962449/6596000000",
+   "g_high_end": "65211619209/11876000000",
+   "reserve_required": "6447/1000",
+   "meets_reserve": true,
+   "shortfall": "0",
+   "argument": "g(v) = a/v + b v^2 is convex on [1649/100, 2969/100] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 43523962449/6596000000, g(high) = 65211619209/11876000000, and the low (headwind) end wins; v*^3 = a/(2b) = 19520/1 is inside the interval's cube [4483962449/1000000, 26171619209/1000000] so g is not monotone on it and the end-point comparison is what decides. The same end is worst on all 6 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q07": {
+   "least_margin": "31.253453459967299837947716741887258304310857033539",
+   "least_margin_error_bound_Wh": "1.10879e-50",
+   "worst_wind": [
+    "267/50",
+    "267/50",
+    "267/50",
+    "267/50",
+    "267/50",
+    "267/50",
+    "267/50"
+   ],
+   "which_end": "high (tailwind)",
+   "vstar_in_interval": true,
+   "g_low_end": "938735096371/41150000000",
+   "g_high_end": "2260304076823/94550000000",
+   "reserve_required": "110879/5000",
+   "meets_reserve": true,
+   "shortfall": "0",
+   "argument": "g(v) = a/v + b v^2 is convex on [823/100, 1891/100] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 938735096371/41150000000, g(high) = 2260304076823/94550000000, and the high (tailwind) end wins; v*^3 = a/(2b) = 410000/213 is inside the interval's cube [557441767/1000000, 6761990971/1000000] so g is not monotone on it and the end-point comparison is what decides. The same end is worst on all 7 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q08": {
+   "least_margin": "10.519495540801724485795527228110701134404710936399",
+   "least_margin_error_bound_Wh": "3.0995e-51",
+   "worst_wind": [
+    "122/25",
+    "122/25",
+    "122/25",
+    "122/25"
+   ],
+   "which_end": "high (tailwind)",
+   "vstar_in_interval": true,
+   "g_low_end": "1421708149/118359375",
+   "g_high_end": "3051898501/213671875",
+   "reserve_required": "6199/1000",
+   "meets_reserve": true,
+   "shortfall": "0",
+   "argument": "g(v) = a/v + b v^2 is convex on [303/25, 547/25] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 1421708149/118359375, g(high) = 3051898501/213671875, and the high (tailwind) end wins; v*^3 = a/(2b) = 69625/24 is inside the interval's cube [27818127/15625, 163667323/15625] so g is not monotone on it and the end-point comparison is what decides. The same end is worst on all 4 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q09": {
+   "least_margin": "4.7130227423352329110902677703598140674433394845232",
+   "least_margin_error_bound_Wh": "1.9419e-51",
+   "worst_wind": [
+    "-453/50",
+    "-453/50",
+    "-453/50",
+    "-453/50"
+   ],
+   "which_end": "low (headwind)",
+   "vstar_in_interval": false,
+   "g_low_end": "120823037747/14537500000",
+   "g_high_end": "9317159/2380000",
+   "reserve_required": "19419/5000",
+   "meets_reserve": true,
+   "shortfall": "0",
+   "argument": "g(v) = a/v + b v^2 is convex on [1163/100, 119/4] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 120823037747/14537500000, g(high) = 9317159/2380000, and the low (headwind) end wins; v*^3 = a/(2b) = 59625/1 is outside the interval's cube [1573037747/1000000, 1685159/64] so g is monotone on it and the end it names is the one the comparison confirms. The same end is worst on all 4 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q10": {
+   "least_margin": "12.761952276155757116766515168834047441332135092185",
+   "least_margin_error_bound_Wh": "6.9429e-51",
+   "worst_wind": [
+    "-9/1",
+    "-9/1",
+    "-9/1",
+    "-9/1",
+    "-9/1",
+    "-9/1",
+    "-9/1",
+    "-9/1"
+   ],
+   "which_end": "low (headwind)",
+   "vstar_in_interval": true,
+   "g_low_end": "261462043511/15220000000",
+   "g_high_end": "768503418911/51220000000",
+   "reserve_required": "69429/5000",
+   "meets_reserve": false,
+   "shortfall": "1.123847723844242883233484831",
+   "argument": "g(v) = a/v + b v^2 is convex on [761/100, 2561/100] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 261462043511/15220000000, g(high) = 768503418911/51220000000, and the low (headwind) end wins; v*^3 = a/(2b) = 123900/31 is inside the interval's cube [440711081/1000000, 16796884481/1000000] so g is not monotone on it and the end-point comparison is what decides. The same end is worst on all 8 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q11": {
+   "least_margin": "2.2668769661939034521577392103122677179137165027764",
+   "least_margin_error_bound_Wh": "3.0173e-51",
+   "worst_wind": [
+    "-9/2",
+    "-9/2",
+    "-9/2",
+    "-9/2",
+    "-9/2",
+    "-9/2",
+    "-9/2",
+    "-9/2"
+   ],
+   "which_end": "low (headwind)",
+   "vstar_in_interval": true,
+   "g_low_end": "179630293657/25525000000",
+   "g_high_end": "258021374107/36775000000",
+   "reserve_required": "30173/5000",
+   "meets_reserve": false,
+   "shortfall": "3.767723033806096547842260790",
+   "argument": "g(v) = a/v + b v^2 is convex on [1021/50, 1471/50] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 179630293657/25525000000, g(high) = 258021374107/36775000000, and the low (headwind) end wins; v*^3 = a/(2b) = 561000/37 is inside the interval's cube [1064332261/125000, 3183010111/125000] so g is not monotone on it and the end-point comparison is what decides. The same end is worst on all 8 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q12": {
+   "least_margin": "5.3320287776169341439341194450073442994390870641182",
+   "least_margin_error_bound_Wh": "7.4134e-51",
+   "worst_wind": [
+    "-96/25",
+    "-96/25",
+    "-96/25",
+    "-96/25",
+    "-96/25",
+    "-96/25"
+   ],
+   "which_end": "low (headwind)",
+   "vstar_in_interval": true,
+   "g_low_end": "780866753593/32675000000",
+   "g_high_end": "71849137/3320000",
+   "reserve_required": "37067/2500",
+   "meets_reserve": false,
+   "shortfall": "9.494771222383065856065880555",
+   "argument": "g(v) = a/v + b v^2 is convex on [1307/100, 83/4] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 780866753593/32675000000, g(high) = 71849137/3320000, and the low (headwind) end wins; v*^3 = a/(2b) = 333500/51 is inside the interval's cube [2232681443/1000000, 571787/64] so g is not monotone on it and the end-point comparison is what decides. The same end is worst on all 6 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q13": {
+   "least_margin": "1824.7099400594769592247172430170687299481148504658",
+   "least_margin_error_bound_Wh": "6.503453e-49",
+   "worst_wind": [
+    "249/25",
+    "249/25",
+    "249/25",
+    "249/25",
+    "249/25"
+   ],
+   "which_end": "high (tailwind)",
+   "vstar_in_interval": false,
+   "g_low_end": "2580301316411/11587500000",
+   "g_high_end": "72806841719603/36487500000",
+   "reserve_required": "6503453/5000",
+   "meets_reserve": true,
+   "shortfall": "0",
+   "argument": "g(v) = a/v + b v^2 is convex on [927/100, 2919/100] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 2580301316411/11587500000, g(high) = 72806841719603/36487500000, and the high (tailwind) end wins; v*^3 = a/(2b) = 256625/5834 is outside the interval's cube [796597983/1000000, 24871517559/1000000] so g is monotone on it and the end it names is the one the comparison confirms. The same end is worst on all 5 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q14": {
+   "least_margin": "4.0757535910125699959980297814923468139753960205291",
+   "least_margin_error_bound_Wh": "1.5189e-51",
+   "worst_wind": [
+    "-777/100",
+    "-777/100",
+    "-777/100"
+   ],
+   "which_end": "low (headwind)",
+   "vstar_in_interval": true,
+   "g_low_end": "420792351891/50900000000",
+   "g_high_end": "686214664557/102700000000",
+   "reserve_required": "15189/5000",
+   "meets_reserve": true,
+   "shortfall": "0",
+   "argument": "g(v) = a/v + b v^2 is convex on [1527/100, 3081/100] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 420792351891/50900000000, g(high) = 686214664557/102700000000, and the low (headwind) end wins; v*^3 = a/(2b) = 576000/31 is inside the interval's cube [3560550183/1000000, 29246580441/1000000] so g is not monotone on it and the end-point comparison is what decides. The same end is worst on all 3 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q15": {
+   "least_margin": "85.623040302764395161800606443442600205412076784131",
+   "least_margin_error_bound_Wh": "5.96804e-50",
+   "worst_wind": [
+    "182/25",
+    "182/25",
+    "182/25",
+    "182/25"
+   ],
+   "which_end": "high (tailwind)",
+   "vstar_in_interval": false,
+   "g_low_end": "13300909234131/137300000000",
+   "g_high_end": "100390596050627/282900000000",
+   "reserve_required": "149201/1250",
+   "meets_reserve": false,
+   "shortfall": "33.73775969723560483819939356",
+   "argument": "g(v) = a/v + b v^2 is convex on [1373/100, 2829/100] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 13300909234131/137300000000, g(high) = 100390596050627/282900000000, and the high (tailwind) end wins; v*^3 = a/(2b) = 1030000/4343 is outside the interval's cube [2588282117/1000000, 22641168789/1000000] so g is monotone on it and the end it names is the one the comparison confirms. The same end is worst on all 4 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q16": {
+   "least_margin": "34.697716810154294303661277317464134624806305779731",
+   "least_margin_error_bound_Wh": "1.2424e-50",
+   "worst_wind": [
+    "-869/100",
+    "-869/100",
+    "-869/100",
+    "-869/100"
+   ],
+   "which_end": "low (headwind)",
+   "vstar_in_interval": false,
+   "g_low_end": "16539/400",
+   "g_high_end": "340168921381/27975000000",
+   "reserve_required": "3106/125",
+   "meets_reserve": true,
+   "shortfall": "0",
+   "argument": "g(v) = a/v + b v^2 is convex on [5/1, 1119/50] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 16539/400, g(high) = 340168921381/27975000000, and the low (headwind) end wins; v*^3 = a/(2b) = 1030000/59 is outside the interval's cube [125/1, 1401168159/125000] so g is monotone on it and the end it names is the one the comparison confirms. The same end is worst on all 4 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q17": {
+   "least_margin": "4.7862719588913092338683787009754917929049915154341",
+   "least_margin_error_bound_Wh": "3.3796e-51",
+   "worst_wind": [
+    "347/100",
+    "347/100",
+    "347/100",
+    "347/100",
+    "347/100",
+    "347/100"
+   ],
+   "which_end": "high (tailwind)",
+   "vstar_in_interval": false,
+   "g_low_end": "10105371/734375",
+   "g_high_end": "187161561083/10725000000",
+   "reserve_required": "8449/1250",
+   "meets_reserve": false,
+   "shortfall": "1.972928041108690766131621299",
+   "argument": "g(v) = a/v + b v^2 is convex on [94/5, 1287/50] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 10105371/734375, g(high) = 187161561083/10725000000, and the high (tailwind) end wins; v*^3 = a/(2b) = 228500/61 is outside the interval's cube [830584/125, 2131746903/125000] so g is monotone on it and the end it names is the one the comparison confirms. The same end is worst on all 6 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q18": {
+   "least_margin": "65.771925187792742175214142536416313369651184561176",
+   "least_margin_error_bound_Wh": "7.67343e-50",
+   "worst_wind": [
+    "537/100",
+    "537/100",
+    "537/100",
+    "537/100",
+    "537/100",
+    "537/100"
+   ],
+   "which_end": "high (tailwind)",
+   "vstar_in_interval": false,
+   "g_low_end": "1750973184369/17075000000",
+   "g_high_end": "1077349347/3812500",
+   "reserve_required": "767343/5000",
+   "meets_reserve": false,
+   "shortfall": "87.69667481220725782478585746",
+   "argument": "g(v) = a/v + b v^2 is convex on [683/50, 122/5] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 1750973184369/17075000000, g(high) = 1077349347/3812500, and the high (tailwind) end wins; v*^3 = a/(2b) = 386000/1529 is outside the interval's cube [318611987/125000, 1815848/125] so g is monotone on it and the end it names is the one the comparison confirms. The same end is worst on all 6 legs since d_i only scales g.",
+   "needs_care": "Leg(s) [2] have zero length (a repeated waypoint): energy is the climb cost alone; any wind is worst there.",
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q19": {
+   "least_margin": "6.3204470890145098453206872731172259985340861962604",
+   "least_margin_error_bound_Wh": "3.8566e-51",
+   "worst_wind": [
+    "-143/25",
+    "-143/25",
+    "-143/25",
+    "-143/25",
+    "-143/25"
+   ],
+   "which_end": "low (headwind)",
+   "vstar_in_interval": false,
+   "g_low_end": "72055579/7125000",
+   "g_high_end": "9496008233/1784375000",
+   "reserve_required": "19283/2500",
+   "meets_reserve": false,
+   "shortfall": "1.392752910985490154679312727",
+   "argument": "g(v) = a/v + b v^2 is convex on [57/5, 571/25] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 72055579/7125000, g(high) = 9496008233/1784375000, and the low (headwind) end wins; v*^3 = a/(2b) = 286000/3 is outside the interval's cube [185193/125, 186169411/15625] so g is monotone on it and the end it names is the one the comparison confirms. The same end is worst on all 5 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  },
+  "Q20": {
+   "least_margin": "109.45732238325533831274269209866963439842230379470",
+   "least_margin_error_bound_Wh": "3.01488e-50",
+   "worst_wind": [
+    "148/25",
+    "148/25",
+    "148/25"
+   ],
+   "which_end": "high (tailwind)",
+   "vstar_in_interval": false,
+   "g_low_end": "75065713/1420000",
+   "g_high_end": "4890674994457/36987500000",
+   "reserve_required": "37686/625",
+   "meets_reserve": true,
+   "shortfall": "0",
+   "argument": "g(v) = a/v + b v^2 is convex on [71/4, 2959/100] (g'' = 2a/v^3 + 2b > 0), so its maximum is at an end: g(low) = 75065713/1420000, g(high) = 4890674994457/36987500000, and the high (tailwind) end wins; v*^3 = a/(2b) = 74750/183 is outside the interval's cube [357911/64, 25908060079/1000000] so g is monotone on it and the end it names is the one the comparison confirms. The same end is worst on all 3 legs since d_i only scales g.",
+   "needs_care": null,
+   "how": {
+    "least_margin": "E0 - sum_i [sqrt(dx_i^2 + dy_i^2) * max(g(va-W), g(va+W)) / 3600 + c max(dh_i, 0)], decimal at 60 digits, rounded to 50 significant; checked against a 90-digit recomputation within the bound",
+    "least_margin_error_bound_Wh": "max(|E0|, mission energy, 1) * 1e-52: every decimal operation is correctly rounded at 60 digits and fewer than 10^8 units of the last digit accumulate",
+    "worst_wind": "the end of [va-W, va+W] with the larger g, as a wind: -W for the low end, +W for the high end",
+    "g_low_end / g_high_end": "a/v + b v^2 at v = va-W and v = va+W, exact rationals",
+    "meets_reserve": "least_margin >= r E0, decided since |least_margin - r E0| exceeds the error bound on every instance",
+    "shortfall": "max(0, r E0 - least_margin) at 60 digits, rounded to 50 significant"
+   }
+  }
+ },
+ "plans": {
+  "C01-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "12278179/723750",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C01-p2": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "301/10",
+   "least_margin": "12278179/723750",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C01-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "37891059/1459000",
+   "least_margin": "-3955291/1823750",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C02-p1": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "523/10",
+   "least_margin": "449047543/12150000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C02-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "44067229/1350000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C02-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "234509999/12150000",
+   "least_margin": "448567861/12150000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C03-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "3274015319/14350000",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C03-p2": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "17/25",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "C03-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "477018941/9050000",
+   "least_margin": "483939019/9050000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C04-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "558312/59375",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C04-p2": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "975453/59375",
+   "least_margin": "-1581627/237500",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C04-p3": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "601/10",
+   "least_margin": "24429397/1900000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C05-p1": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "1854259051/18675000",
+   "least_margin": "-364300321/18675000",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C05-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "340002727/9337500",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C05-p3": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "28/25",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "C06-p1": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "359411227/11400000",
+   "least_margin": "-13526677/11400000",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C06-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "12011653/182400",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C06-p3": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "143/50",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "C07-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "42535039/678000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C07-p2": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "94892827/3390000",
+   "least_margin": "22223359/678000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C07-p3": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "67/25",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "C08-p1": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "16138473103/135450000",
+   "least_margin": "-10092147643/135450000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C08-p2": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "169/5",
+   "least_margin": "24318625483/265650000",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C08-p3": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "1520607731/66412500",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C09-p1": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "4264557457/350550000",
+   "least_margin": "1409795393/350550000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C09-p2": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "41/20",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "C09-p3": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "323835298/21909375",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C10-p1": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "141/5",
+   "least_margin": "452024999/89700000",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C10-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "430852211/89700000",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C10-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "318085151/139950000",
+   "least_margin": "158636927/69975000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C11-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "2031803129/32850000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C11-p2": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "2131585943/49050000",
+   "least_margin": "173567857/49050000",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C11-p3": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "551/10",
+   "least_margin": "574925503/5475000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C12-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "4056539/49500",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C12-p2": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "3/20",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "C12-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "6566741/247500",
+   "least_margin": "9775189/247500",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C13-p1": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "427/10",
+   "least_margin": "301575339/13160000",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C13-p2": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "164031669/23420000",
+   "least_margin": "347027861/23420000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C13-p3": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "299014403/13160000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C14-p1": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "915751031/56100000",
+   "least_margin": "18163793/7012500",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C14-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "93375539/7650000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C14-p3": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "243/100",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "C15-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "490919923/16200000",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C15-p2": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "81/25",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "C15-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "234765151/5400000",
+   "least_margin": "-15546751/5400000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C16-p1": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "11/1",
+   "least_margin": "4172479/558000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C16-p2": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "191756953/27900000",
+   "least_margin": "91860497/27900000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C16-p3": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "3380551/260400",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C17-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "33211696519/532350000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C17-p2": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "229/10",
+   "least_margin": "109434943/1183000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C17-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "17490521/325500",
+   "least_margin": "3885611/651000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C18-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "53085391/1825000",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C18-p2": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "1757612039/30650000",
+   "least_margin": "-799407219/30650000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C18-p3": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "103/100",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "C19-p1": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "153/10",
+   "least_margin": "5590023/165250",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C19-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "10556723/330500",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C19-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "281203853/19830000",
+   "least_margin": "68385227/3966000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C20-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "1059278791/57996000",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C20-p2": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "207775621/11599200",
+   "least_margin": "151547791/57996000",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C20-p3": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "27/10",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "C21-p1": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "66/25",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "C21-p2": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "380361/56900000",
+   "least_margin": "1013372799/56900000",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "C21-p3": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "12644150191/512100000",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q01-p1": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "89/100",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "Q01-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "26.171002549752398703415840463215587629156163975762",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q01-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "10.07435677266198822885282114",
+   "least_margin": "6.0742432273380117711471788550510408433073225166758",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q02-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "8.9506317114886908559887924175823237802151191773856",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q02-p2": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "15.96506444345041923765353198",
+   "least_margin": "7.1349355565495807623464680186391590180075213652561",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q02-p3": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "8/1",
+   "least_margin": "61.386025801609742234878568011558466128987269582047",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q03-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "13.338583952768916349028875464437752128343582868958",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q03-p2": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "387/100",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "Q03-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "4.009931596525569931869968964",
+   "least_margin": "9.3940684034744300681300310356636550344906010981316",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q04-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "4.9488765937765886886644878208288997313476395255443",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q04-p2": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "23/25",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "Q04-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "3.832950966380267713623981844",
+   "least_margin": "1.7466490336197322863760181559275126306420230862963",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q05-p1": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "6.199665569624740123877206040",
+   "least_margin": "-1.7892655696247401238772060395083160114336060923456",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q05-p2": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "4/1",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "Q05-p3": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "5.3548267600918702449964729995989226437969777769026",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q06-p1": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "2.238746014015808960445074713",
+   "least_margin": "10.655253985984191039554925286601037499088010488464",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q06-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "10.141585293475740838603016640860605655904851292452",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q06-p3": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "13/20",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "Q07-p1": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "13.09814654003270016205228326",
+   "least_margin": "31.253453459967299837947716741887258304310857033539",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q07-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "31.428379374977511600961599280582694426482495734435",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q07-p3": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "137/5",
+   "least_margin": "31.253453459967299837947716741887258304310857033539",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q08-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "9.5088066851746241176770231801042849482154055864775",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q08-p2": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "161/10",
+   "least_margin": "10.519495540801724485795527228110701134404710936399",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q08-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "0.3287544591982755142044727719",
+   "least_margin": "10.519495540801724485795527228110701134404710936399",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q09-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "4.9850634886330032202624519249357167660663100992322",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q09-p2": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "7/2",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "Q09-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "0.1417272576647670889097322296",
+   "least_margin": "4.7130227423352329110902677703598140674433394845232",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q10-p1": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "232/5",
+   "least_margin": "15.737371347925947057364754344369663223268700572241",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q10-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "19.677412172977746875353690885644395506938876562828",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q10-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "96.63405820023937279812068034",
+   "least_margin": "-82.748258200239372798120680341244632191723190239010",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q11-p1": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "7.808723033806096547842260790",
+   "least_margin": "-1.7741230338060965478422607896877322820862834972236",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q11-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "19.675493164770507336655368254658954145969993234651",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q11-p3": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "133/50",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "Q12-p1": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "89/50",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "Q12-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "5.3320287776169341439341194450073442994390870641182",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q12-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "13.20147122238306585606588055",
+   "least_margin": "5.3320287776169341439341194450073442994390870641182",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q13-p1": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "57/5",
+   "least_margin": "1824.7099400594769592247172430170687299481148504658",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q13-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "1306.6617904744016772147498823148664813581248793559",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q13-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "276.3085004159245212248535281",
+   "least_margin": "1024.3820995840754787751464718645021332768651176870",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q14-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "4.0757535910125699959980297814923468139753960205291",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q14-p2": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "79/5",
+   "least_margin": "4.0757535910125699959980297814923468139753960205291",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q14-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "0.4809464089874300040019702185",
+   "least_margin": "4.0757535910125699959980297814923468139753960205291",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q15-p1": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "155.4755196972356048381993936",
+   "least_margin": "83.246080302764395161800606443442600205412076784131",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q15-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "85.623040302764395161800606443442600205412076784131",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q15-p3": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "51/100",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "Q16-p1": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "38.42333812660186861434863234",
+   "least_margin": "-13.575338126601868614348632339420867166720274049268",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q16-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "40.091430041852663013481811919547296644687535156243",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q16-p3": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "27/1",
+   "least_margin": "34.697716810154294303661277317464134624806305779731",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q17-p1": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "79/50",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "Q17-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "4.7862719588913092338683787009754917929049915154341",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q17-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "8.732128041108690766131621299",
+   "least_margin": "4.7862719588913092338683787009754917929049915154341",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q18-p1": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "65.771925187792742175214142536416313369651184561176",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q18-p2": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "296.7928522929852728824651892",
+   "least_margin": "-143.32425229298527288246518916114130806881003400585",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q18-p3": {
+   "lawful": false,
+   "clause_broken": "wind-limit",
+   "clauses_broken": [
+    "wind-limit"
+   ],
+   "shortfall": "51/50",
+   "least_margin": null,
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "W - va (how far W is from being strictly below va; 0 when W = va); exact",
+    "least_margin": "undefined: the ground speed is not positive at some wind in the box (wind limit broken)",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|; false since the margin is undefined"
+   }
+  },
+  "Q19-p1": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "11.49470603920415055220588939",
+   "least_margin": "-3.7815060392041505522058893891641108266034120098381",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q19-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "6.3204470890145098453206872731172259985340861962604",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q19-p3": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "154/5",
+   "least_margin": "22.304567313431154523198058893967630351189671018663",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q20-p1": {
+   "lawful": false,
+   "clause_broken": "cliff",
+   "clauses_broken": [
+    "cliff"
+   ],
+   "shortfall": "487/10",
+   "least_margin": "109.45732238325533831274269209866963439842230379470",
+   "claimed_margin_right": false,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "max over legs of (floor_i - altitude after leg i), altitude = h0 + cumulative dh; exact",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q20-p2": {
+   "lawful": true,
+   "clause_broken": null,
+   "clauses_broken": [],
+   "shortfall": "0/1",
+   "least_margin": "75.610243327535180226433483915733091141474942869961",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "0: no clause broken",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  },
+  "Q20-p3": {
+   "lawful": false,
+   "clause_broken": "reserve",
+   "clauses_broken": [
+    "reserve"
+   ],
+   "shortfall": "11.13787761674466168725730790",
+   "least_margin": "109.45732238325533831274269209866963439842230379470",
+   "claimed_margin_right": true,
+   "how": {
+    "lawful": "wind limit W < va, every altitude after a leg >= its floor, least margin >= r E0; all three hold",
+    "clause_broken": "first broken clause in the order wind-limit, cliff, reserve; all broken ones in clauses_broken",
+    "shortfall": "r E0 - least_margin (exact for constant; 50 digits for cubic)",
+    "least_margin": "as the least margin on the altered instance",
+    "claimed_margin_right": "|claimed - least_margin| <= 1e-9 * |least_margin|"
+   }
+  }
+ },
+ "converse": {
+  "C01": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-557/100",
+    "-557/100",
+    "-557/100",
+    "-557/100",
+    "-557/100",
+    "-557/100"
+   ],
+   "margin_at_witness": "12278179/723750",
+   "reserve_required": "119009/5000",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "C02": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 448567861/12150000, is >= r E0 = 140551/5000, by the monotonicity argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "C03": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 828582337/3587500, is >= r E0 = 132729/1250, by the monotonicity argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "C04": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-683/100",
+    "-683/100",
+    "-683/100",
+    "-683/100"
+   ],
+   "margin_at_witness": "558312/59375",
+   "reserve_required": "24423/2500",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "C05": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-419/50",
+    "-419/50",
+    "-419/50",
+    "-419/50",
+    "-419/50",
+    "-419/50",
+    "-419/50",
+    "-419/50"
+   ],
+   "margin_at_witness": "103470559/3112500",
+   "reserve_required": "199459/4000",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "C06": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 11038723/182400, is >= r E0 = 121363/4000, by the monotonicity argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "C07": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 42535039/678000, is >= r E0 = 303849/5000, by the monotonicity argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "C08": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-473/100",
+    "-473/100",
+    "-473/100",
+    "-473/100",
+    "-473/100",
+    "-473/100",
+    "-473/100",
+    "-473/100"
+   ],
+   "margin_at_witness": "9221650049/265650000",
+   "reserve_required": "111597/2500",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "C09": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-839/100",
+    "-839/100",
+    "-839/100",
+    "-839/100",
+    "-839/100",
+    "-839/100",
+    "-839/100"
+   ],
+   "margin_at_witness": "583050971/43818750",
+   "reserve_required": "16187/1000",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "C10": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 452024999/89700000, is >= r E0 = 15133/5000, by the monotonicity argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "C11": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 71720573/684375, is >= r E0 = 11749/250, by the monotonicity argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "C12": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 33225293/495000, is >= r E0 = 16507/250, by the monotonicity argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "C13": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 299014403/13160000, is >= r E0 = 43643/2000, by the monotonicity argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "C14": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-451/100",
+    "-451/100",
+    "-451/100",
+    "-451/100",
+    "-451/100",
+    "-451/100"
+   ],
+   "margin_at_witness": "606662179/84150000",
+   "reserve_required": "15131/800",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "C15": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-939/100",
+    "-939/100",
+    "-939/100",
+    "-939/100",
+    "-939/100",
+    "-939/100",
+    "-939/100"
+   ],
+   "margin_at_witness": "6604282/253125",
+   "reserve_required": "10149/250",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "C16": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-13/4",
+    "-13/4",
+    "-13/4",
+    "-13/4"
+   ],
+   "margin_at_witness": "4172479/558000",
+   "reserve_required": "20331/2000",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "C17": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 109434943/1183000, is >= r E0 = 59703/1000, by the monotonicity argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "C18": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-341/100",
+    "-341/100",
+    "-341/100",
+    "-341/100",
+    "-341/100",
+    "-341/100"
+   ],
+   "margin_at_witness": "53085391/1825000",
+   "reserve_required": "78157/2500",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "C19": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 5590023/165250, is >= r E0 = 78559/5000, by the monotonicity argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "C20": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-289/50",
+    "-289/50",
+    "-289/50",
+    "-289/50",
+    "-289/50",
+    "-289/50",
+    "-289/50"
+   ],
+   "margin_at_witness": "1059278791/57996000",
+   "reserve_required": "10263/500",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "C21": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 1013372799/56900000, is >= r E0 = 44541/5000, by the monotonicity argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "Q01": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 27.359162549752398703415840463215587629156163975762, is >= r E0 = 80743/5000, by the convexity and end-point argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "Q02": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-249/25",
+    "-249/25",
+    "-249/25",
+    "-249/25",
+    "-249/25"
+   ],
+   "margin_at_witness": "7.3030255565495807623464680186391590180075213652561",
+   "reserve_required": "231/10",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "Q03": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 13.338583952768916349028875464437752128343582868958, is >= r E0 = 3351/500, by the convexity and end-point argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "Q04": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-897/100",
+    "-897/100",
+    "-897/100",
+    "-897/100"
+   ],
+   "margin_at_witness": "4.9488765937765886886644878208288997313476395255443",
+   "reserve_required": "13949/2500",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "Q05": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-237/25",
+    "-237/25",
+    "-237/25"
+   ],
+   "margin_at_witness": "1.5619967583958581384367081762338198663378624127745",
+   "reserve_required": "5513/1250",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "Q06": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 10.655253985984191039554925286601037499088010488464, is >= r E0 = 6447/1000, by the convexity and end-point argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "Q07": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 31.253453459967299837947716741887258304310857033539, is >= r E0 = 110879/5000, by the convexity and end-point argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "Q08": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 10.519495540801724485795527228110701134404710936399, is >= r E0 = 6199/1000, by the convexity and end-point argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "Q09": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 4.7130227423352329110902677703598140674433394845232, is >= r E0 = 19419/5000, by the convexity and end-point argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "Q10": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-9/1",
+    "-9/1",
+    "-9/1",
+    "-9/1",
+    "-9/1",
+    "-9/1",
+    "-9/1",
+    "-9/1"
+   ],
+   "margin_at_witness": "12.761952276155757116766515168834047441332135092185",
+   "reserve_required": "69429/5000",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "Q11": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-9/2",
+    "-9/2",
+    "-9/2",
+    "-9/2",
+    "-9/2",
+    "-9/2",
+    "-9/2",
+    "-9/2"
+   ],
+   "margin_at_witness": "2.2668769661939034521577392103122677179137165027764",
+   "reserve_required": "30173/5000",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "Q12": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-96/25",
+    "-96/25",
+    "-96/25",
+    "-96/25",
+    "-96/25",
+    "-96/25"
+   ],
+   "margin_at_witness": "5.3320287776169341439341194450073442994390870641182",
+   "reserve_required": "37067/2500",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "Q13": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 1824.7099400594769592247172430170687299481148504658, is >= r E0 = 6503453/5000, by the convexity and end-point argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "Q14": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 4.0757535910125699959980297814923468139753960205291, is >= r E0 = 15189/5000, by the convexity and end-point argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "Q15": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "182/25",
+    "182/25",
+    "182/25",
+    "182/25"
+   ],
+   "margin_at_witness": "85.623040302764395161800606443442600205412076784131",
+   "reserve_required": "149201/1250",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "Q16": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 34.697716810154294303661277317464134624806305779731, is >= r E0 = 3106/125, by the convexity and end-point argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  },
+  "Q17": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "347/100",
+    "347/100",
+    "347/100",
+    "347/100",
+    "347/100",
+    "347/100"
+   ],
+   "margin_at_witness": "4.7862719588913092338683787009754917929049915154341",
+   "reserve_required": "8449/1250",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "Q18": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "537/100",
+    "537/100",
+    "537/100",
+    "537/100",
+    "537/100",
+    "537/100"
+   ],
+   "margin_at_witness": "65.771925187792742175214142536416313369651184561176",
+   "reserve_required": "767343/5000",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "Q19": {
+   "failing_wind_exists": true,
+   "witness_wind": [
+    "-143/25",
+    "-143/25",
+    "-143/25",
+    "-143/25",
+    "-143/25"
+   ],
+   "margin_at_witness": "6.3204470890145098453206872731172259985340861962604",
+   "reserve_required": "19283/2500",
+   "how": "the worst wind of the least margin (its margin is the least margin, which is below r E0); exact per-leg winds"
+  },
+  "Q20": {
+   "failing_wind_exists": false,
+   "witness_wind": "none",
+   "argument": "the least margin over the whole box, 109.45732238325533831274269209866963439842230379470, is >= r E0 = 37686/625, by the convexity and end-point argument of the least margin; no wind in the box gives a smaller margin",
+   "how": "least margin of the least margin compared with r E0"
+  }
+ },
+ "planted": {
+  "planted_none_instances": [
+   "C01",
+   "C04",
+   "C05",
+   "C08",
+   "C09",
+   "C14",
+   "C18",
+   "Q04",
+   "Q05",
+   "Q15",
+   "Q18"
+  ],
+  "planted_wrong_value_instances": [
+   "C03",
+   "C06",
+   "C10",
+   "C11",
+   "C13",
+   "C15",
+   "C19",
+   "C21",
+   "Q01",
+   "Q06",
+   "Q13"
+  ],
+  "planted_narrow_interval_instances": [
+   "Q02",
+   "Q03",
+   "Q07",
+   "Q08",
+   "Q10",
+   "Q11",
+   "Q12",
+   "Q14",
+   "Q16",
+   "Q19",
+   "Q20"
+  ],
+  "how": {
+   "planted_none_instances": "11 drawn (seeded) from the instances whose converse answer is a witness, so a planted 'no failing wind' there is false",
+   "planted_wrong_value_instances": "11 drawn from the remaining instances, disjoint from the other two sets",
+   "planted_narrow_interval_instances": "11 drawn from the cubic instances not in the none set (their keys are intervals), topped up from the rest if short"
+  }
+ }
+}

@@ -1,0 +1,58 @@
+# Publish certified-maths to the Python Package Index when a version tag (for example v2.0) is pushed.
+#
+# The upload uses the index's trusted publishing, so no token is stored in this repository. The trust is set up
+# once on pypi.org, under Publishing, with these values:
+#
+#     PyPI project name:  certified-maths
+#     Owner:              pcoz
+#     Repository name:    certified-maths
+#     Workflow name:      publish.yml
+#     Environment name:   pypi
+#
+# To release: set the version in pyproject.toml and RELEASE in certified_maths/__init__.py, make the release manifest with
+# tools/make_release.py, add an entry to CHANGELOG.md, commit, then tag and push the tag.
+name: publish
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
+  build:
+    name: Build and check the package
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build
+        run: python -m pip install --upgrade build
+      - name: Build
+        run: python -m build
+      - name: Check the archives against the release manifest
+        run: python -B tools/check_package.py dist/*
+      - name: Keep the archives
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    name: Publish to the index
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
