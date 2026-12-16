@@ -8,6 +8,9 @@ files are never altered. The same checks are made on the library as an installed
 imitates site-packages, with the manifest under certified_maths_releases/ beside certified_maths/. Where the
 manifest of the package's release exists it is copied and checked as it stands. Where it does not, the copy makes a
 release of the same name from the copied files with the copied make_release.py.
+
+The checks run in processes of their own that do not see the packages installed on the machine (python -S), so a copy of
+certified-maths that happens to be installed there cannot be found in place of the one a test has set up.
 """
 import hashlib
 import json
@@ -72,7 +75,7 @@ class Pin(unittest.TestCase):
                             encoding="utf-8")
 
     def check(self, **env):
-        return subprocess.run([sys.executable, "-B", str(CHECK_PIN), str(self.pin)], capture_output=True,
+        return subprocess.run([sys.executable, "-S", "-B", str(CHECK_PIN), str(self.pin)], capture_output=True,
                               cwd=str(self.tmp), env=support.python_env(**env), timeout=60)
 
     def assertFails(self, r, *words):
@@ -131,14 +134,14 @@ class Pin(unittest.TestCase):
     def test_load_imports_from_the_pinned_home_and_refuses_one_read_elsewhere(self):
         code = ("import sys; sys.path.insert(0, %r); import check_pin; m = check_pin.load(%r); print(m.__file__)"
                 % (str(support.ROOT / "tools"), str(self.pin)))
-        r = subprocess.run([sys.executable, "-B", "-c", code], capture_output=True, cwd=str(self.tmp),
+        r = subprocess.run([sys.executable, "-S", "-B", "-c", code], capture_output=True, cwd=str(self.tmp),
                            env=support.python_env(), timeout=60)
         self.assertEqual(0, r.returncode, r.stderr)
         got = pathlib.Path(r.stdout.decode("utf-8").strip()).resolve()
         self.assertTrue(str(got).startswith(str(self.home.resolve())), (got, self.home.resolve()))
         code = ("import sys; sys.path.insert(0, %r); sys.path.insert(0, %r); import certified_maths, check_pin; "
                 "check_pin.load(%r)" % (str(support.ROOT), str(support.ROOT / "tools"), str(self.pin)))
-        r = subprocess.run([sys.executable, "-B", "-c", code], capture_output=True, cwd=str(self.tmp),
+        r = subprocess.run([sys.executable, "-S", "-B", "-c", code], capture_output=True, cwd=str(self.tmp),
                            env=support.python_env(), timeout=60)
         self.assertNotEqual(0, r.returncode)
         self.assertIn("already read from", r.stderr.decode("utf-8"))
@@ -190,7 +193,7 @@ class InstalledPin(unittest.TestCase):
     def load(self, first="", where="len(sys.path)"):
         code = LOAD_SCRIPT % {"tools": str(support.ROOT / "tools"), "site": str(self.site), "pin": str(self.pin),
                               "first": first, "where": where}
-        r = subprocess.run([sys.executable, "-I", "-B", "-c", code], capture_output=True, cwd=str(self.tmp),
+        r = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", code], capture_output=True, cwd=str(self.tmp),
                            env=support.python_env(), timeout=60)
         self.assertEqual(0, r.returncode, r.stderr.decode("utf-8", "replace"))
         return json.loads(r.stdout.decode("utf-8"))
